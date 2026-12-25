@@ -1,6 +1,6 @@
 # Builds index.html and the legal pages. Edit the text here, then run: python gen.py
 # Empty details below are left off the pages. Fill them in when the client confirms.
-V="9"
+V="10"
 DOCTOR="Dr. Rajitha Sekhar"; HOUSE="Vadasseril"; ROLE="Retd. Govt. Medical Officer"
 EMAIL=""      # email address
 REG="6320"        # practitioner registration number
