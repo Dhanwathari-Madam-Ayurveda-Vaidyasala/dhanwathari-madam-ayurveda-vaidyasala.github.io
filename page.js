@@ -47,7 +47,7 @@
   $('#mapB').addEventListener('click', loadMap);
 
   // Photos: tone, then fade in
-  $$('.pic img,.mask img,.lamp img').forEach(i => {
+  $$('.pic img,.mask img').forEach(i => {
     if (i.complete && i.naturalWidth) return;
     i.classList.add('lazy'); const p = i.parentElement; if (p.className === 'pic') p.classList.add('wait');
     const ok = () => { p.classList.remove('wait'); i.classList.add('in'); };

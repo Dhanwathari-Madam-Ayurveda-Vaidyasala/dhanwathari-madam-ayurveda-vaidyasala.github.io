@@ -13,7 +13,6 @@ Licences: https://www.pexels.com/license/ and https://pixabay.com/service/licens
 | navarakizhi | https://www.pexels.com/photo/6187430/ |
 | steam | https://www.pexels.com/photo/26246231/ |
 | herbs | https://www.pexels.com/photo/5480241/ |
-| lamp | https://www.pexels.com/photo/12543539/ |
 | hero, sirodhara, share.jpg | https://pixabay.com/photos/ayurveda-head-massage-10490206/ |
 | dhara | https://pixabay.com/photos/panchkarma-wellness-meditation-10101526/ |
 

@@ -1,9 +1,9 @@
 # Builds index.html and the legal pages. Edit the text here, then run: python gen.py
 # Empty details below are left off the pages. Fill them in when the client confirms.
-V="7"
-OWNER=""      # owner or practitioner name
+V="9"
+DOCTOR="Dr. Rajitha Sekhar"; HOUSE="Vadasseril"; ROLE="Retd. Govt. Medical Officer"
 EMAIL=""      # email address
-REG=""        # practitioner registration number
+REG="6320"        # practitioner registration number
 KEEP=""       # how long booking messages are kept, e.g. "12 months"
 CANCEL=""     # cancellation terms, one or two sentences
 SITE="https://dhanwathari-madam-ayurveda-vaidyasala.github.io/"
@@ -34,7 +34,7 @@ def page(title,desc,body,home=False,url=""):
     h="" if home else "index.html"
     links=f'<a href="{h}#treatments">Treatments</a><a href="{h}#visit">Packages</a><a href="{h}#contact">Contact</a>'
     extra=f'''<link rel="preload" as="image" href="media/hero.webp" imagesrcset="media/hero-s.webp 560w, media/hero.webp 853w" imagesizes="(max-width:820px) 62vw, 34vw" type="image/webp">
-<script type="application/ld+json">{{"@context":"https://schema.org","@type":"HealthAndBeautyBusiness","name":"{NAME}","url":"{SITE}","image":"{SITE}media/share.jpg","telephone":["+919446443088","+919847162261"],"address":{{"@type":"PostalAddress","streetAddress":"Vettathumukku, Muthukulam South","addressLocality":"Kayamkulam","addressRegion":"Kerala","postalCode":"690506","addressCountry":"IN"}}}}</script>''' if home else ''
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"HealthAndBeautyBusiness","name":"{NAME}","url":"{SITE}","image":"{SITE}media/share.jpg","telephone":["+919446443088","+919847162261"],"address":{{"@type":"PostalAddress","streetAddress":"Vettathumukku, Muthukulam South","addressLocality":"Kayamkulam","addressRegion":"Kerala","postalCode":"690506","addressCountry":"IN"}},"employee":{{"@type":"Person","name":"{DOCTOR}","jobTitle":"Ayurveda doctor, {ROLE}"}}}}</script>''' if home else ''
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -101,6 +101,7 @@ home=f'''  <section class="hero">
     <div class="hero-t">
       <h1>Dhanwathari Madam</h1>
       <p class="hero-sub">Ayurveda Vaidyasala at Vettathumukku, Muthukulam South</p>
+      <p class="hero-dr"><strong>{DOCTOR}</strong><br>{ROLE}, <span class="nb">Reg. No. {REG}</span></p>
       <div class="hero-act">
         <a class="btn" id="magnet" href="{WAL}" target="_blank" rel="noopener">{WA}Book on WhatsApp</a>
         <a class="btn ghost" href="#treatments">See treatments</a>
@@ -140,8 +141,9 @@ home=f'''  <section class="hero">
       </div>
       <aside class="care">
         <div class="mask">{img("herbs","Dried herbs and flowers in a stone mortar","(max-width:820px) 92vw, 38vw",1260,840,1100,640)}</div>
-        <h2>Not sure what you need?</h2>
-        <p>Start with a consultation. We also offer:</p>
+        <h2>Consult {DOCTOR}</h2>
+        <p class="dr">{HOUSE}<br>{ROLE}<br>Reg. No. {REG}</p>
+        <p>Not sure what you need? Start with a consultation. We also offer:</p>
         <ul><li>Panchakarma therapy</li><li>Rejuvenation therapies</li><li>Detox and cleansing</li><li>Stress relief</li></ul>
         <a class="link" href="{WAL}?text=Hello%2C%20I%20would%20like%20to%20book%20a%20consultation." target="_blank" rel="noopener">Ask for a consultation</a>
       </aside>
@@ -149,10 +151,10 @@ home=f'''  <section class="hero">
   </section>
 
   <section class="contact" id="contact">
-    <div class="lamp">{img("lamp","A lit brass Kerala oil lamp","(max-width:820px) 100vw, 30vw",800,933,800,480)}</div>
     <div class="c-t">
       <h2>Come and see us</h2>
       <address>Vettathumukku, Muthukulam South<br>Kayamkulam, Kerala 690506</address>
+      <p class="c-dr">{DOCTOR}, {ROLE}</p>
       <a class="num" href="{WAL}" target="_blank" rel="noopener" aria-label="WhatsApp 94464 43088">{WA}94464 43088</a>
       <a class="num" href="tel:+919847162261" aria-label="Call 98471 62261">{PH}98471 62261</a>
     </div>
@@ -177,7 +179,7 @@ home=f'''  <section class="hero">
   </dialog>'''
 
 line=lambda k,v: f'<br>{k}: {v}' if v else ''
-WHO=f'''<h2>Who we are</h2><p>{NAME}<br>{ADDR}<br>Phone: <a href="tel:+919847162261">98471 62261</a>, WhatsApp: <a href="{WAL}" target="_blank" rel="noopener">94464 43088</a>{line('Email',EMAIL)}{line('Owner or practitioner',OWNER)}{line('Registration',REG)}</p>'''
+WHO=f'''<h2>Who we are</h2><p>{NAME}<br>{ADDR}<br>Phone: <a href="tel:+919847162261">98471 62261</a>, WhatsApp: <a href="{WAL}" target="_blank" rel="noopener">94464 43088</a>{line('Email',EMAIL)}{line('Doctor',f'{DOCTOR}, {HOUSE}, {ROLE}')}{line('Registration number',REG)}</p>'''
 def legal(t,b): return f'<article class="wrap legal"><h1>{t}</h1><p class="upd">Last updated {UPDATED}</p>{b}</article>'
 privacy=legal("Privacy policy",f'''{WHO}
 <h2>What this website collects</h2><p>This website does not store your name, phone number or health details. The visit planner writes a message on your own device. Nothing reaches us until you press Send in WhatsApp.</p>
